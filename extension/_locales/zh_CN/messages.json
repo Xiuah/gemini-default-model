@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "默认模型切换助手 for Gemini & Google AI"
+  },
+  "extDescription": {
+    "message": "自动将 Gemini 网页版新会话与 Google 搜索 AI 模式的默认模型及思考等级无感切换为指定配置，并在繁忙降级时自动切回原模型。"
+  },
+  "actionTitle": {
+    "message": "默认模型切换设置"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "default_locale": "en",
+  "name": "__MSG_extName__",
+  "version": "0.1.0",
+  "description": "__MSG_extDescription__",
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "__MSG_actionTitle__",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "popup/popup.html",
+    "open_in_tab": false
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://gemini.google.com/*",
+        "https://www.google.com/*"
+      ],
+      "js": [
+        "shared/i18n.js",
+        "shared/config.js",
+        "shared/dom-utils.js",
+        "shared/toast.js",
+        "adapters/gemini.js",
+        "adapters/google-ai-mode.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n="popupTitle">Default Model Switcher</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="panel">
+      <header class="header">
+        <div class="header-title">
+          <h1 data-i18n="popupTitle">Default Model Switcher</h1>
+          <p class="subtitle" data-i18n="popupSubtitle">Gemini Web &amp; Google Search AI Mode</p>
+        </div>
+        <div class="header-actions">
+          <button id="langToggleBtn" type="button" class="lang-btn" title="Switch UI language">EN / 中文</button>
+          <span id="saveStatus" class="status-pill" aria-live="polite" data-i18n="statusSynced">Synced</span>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2 class="section-title" data-i18n="sectionSites">Enabled Sites</h2>
+
+        <label class="toggle-row" for="geminiEnabled">
+          <span class="toggle-text">
+            <span class="row-label" data-i18n="siteGeminiLabel">Gemini Web</span>
+            <span class="row-desc" data-i18n="siteGeminiDesc">gemini.google.com</span>
+          </span>
+          <input id="geminiEnabled" type="checkbox" class="switch" />
+        </label>
+
+        <div class="divider"></div>
+
+        <label class="toggle-row" for="googleAiModeEnabled">
+          <span class="toggle-text">
+            <span class="row-label" data-i18n="siteGoogleLabel">Google Search AI Mode</span>
+            <span class="row-desc" data-i18n="siteGoogleDesc">www.google.com</span>
+          </span>
+          <input id="googleAiModeEnabled" type="checkbox" class="switch" />
+        </label>
+      </section>
+
+      <section class="card">
+        <div class="field-header">
+          <label class="section-title" for="targetModel" data-i18n="sectionModel">Target Model Name</label>
+          <button id="resetModelBtn" type="button" class="link-btn" data-i18n="btnReset">Reset</button>
+        </div>
+
+        <input
+          id="targetModel"
+          type="text"
+          class="text-input"
+          data-i18n-placeholder="modelPlaceholder"
+          placeholder="e.g. Neon"
+          autocomplete="off"
+          spellcheck="false"
+        />
+
+        <div class="scanned-block">
+          <div class="scanned-header">
+            <span class="scanned-label" data-i18n="scannedTitle">Recently scanned models</span>
+          </div>
+          <div id="scannedModelsList" class="chip-list" role="list"></div>
+          <p id="scannedEmptyHint" class="empty-hint" data-i18n="scannedEmpty">
+            Visit Gemini or Google Search AI Mode to record visible models.
+          </p>
+        </div>
+      </section>
+
+      <section class="card">
+        <label class="section-title" for="geminiThinkingLevel" data-i18n="sectionThinking">Gemini Thinking Level</label>
+        <select id="geminiThinkingLevel" class="select-input">
+          <option value="low" data-i18n="thinkingLow">Low (Fast &amp; efficient)</option>
+          <option value="medium" data-i18n="thinkingMedium">Medium (Balanced depth)</option>
+          <option value="high" data-i18n="thinkingHigh">High (Most thorough)</option>
+        </select>
+        <p class="field-hint" data-i18n="thinkingHint">
+          Applies to Gemini Web only; Google Search AI Mode has no separate thinking level.
+        </p>
+      </section>
+
+      <details class="card logs-card">
+        <summary class="logs-summary">
+          <span class="section-title" data-i18n="logsSummary">Recent Activity Logs</span>
+          <span id="logsCountBadge" class="logs-count">0</span>
+        </summary>
+        <div class="logs-actions">
+          <button id="copyLogsBtn" type="button" class="link-btn" data-i18n="btnCopyLogs">Copy JSON</button>
+          <button id="clearLogsBtn" type="button" class="link-btn" data-i18n="btnClearLogs">Clear</button>
+        </div>
+        <div id="recentLogsList" class="logs-list"></div>
+      </details>
+
+      <footer class="footer" data-i18n="footerHint">
+        Settings sync automatically via Chrome Storage and apply on new sessions.
+      </footer>
+    </main>
+
+    <script src="../shared/i18n.js"></script>
+    <script src="../shared/config.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

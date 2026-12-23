@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Default Model Switcher for Gemini & Google AI"
+  },
+  "extDescription": {
+    "message": "Silently switch new Gemini chats and Google Search AI Mode to your preferred default model & thinking level, with busy-fallback recovery."
+  },
+  "actionTitle": {
+    "message": "Default Model Switcher Settings"
+  }
+}
